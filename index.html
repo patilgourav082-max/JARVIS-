@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
+ margin:0; loop
  background:#020817;
  color:#00cfff;
  font-family:Arial,sans-serif;
@@ -64,12 +64,13 @@ function speak(){
   return;
  }
  const r=new webkitSpeechRecognition();
- r.lang='en-IN';
+ r.lang='mr-IN';
  r.onresult=e=>{
   let q=e.results[0][0].transcript;
   document.getElementById('reply').innerText='You said: '+q;
-  speechSynthesis.speak(new SpeechSynthesisUtterance(
-   'Hello! You said '+q
+  const msg = new SpeechSynthesisUtterance('नमस्कार! तुम्ही म्हणालात ' + q);
+msg.lang = 'mr-IN';
+speechSynthesis.speak(msg);
   ));
  };
  r.start();
